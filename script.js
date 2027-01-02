@@ -24,14 +24,23 @@ const DESCRICOES = {
 
 // Destaques da página inicial: "conta/repositório"
 const DESTAQUES = [
-  "go-lissandro/cade-meu-pix", "go-lissandro/nexus_learn", "lissandrojs/baseApiNestJS",
+  "go-lissandro/cade-meu-pix", "go-lissandro/util_ferramentas", "go-lissandro/nexus_learn", "lissandrojs/baseApiNestJS",
   "go-lissandro/baseApi", "lissandrojs/api-rest-envio-wpp", "lissandrojs/teste-tecnico-Bloxs-gestao-de-investimentos",
 ];
 
 // Projetos sem repositório público ainda, mostrados no início dos destaques
 const EM_DESENVOLVIMENTO = [
-  { nome: "JobRadar", descricao: "Agregador de vagas com IA local: reúne vagas de diferentes fontes em um só lugar.", tags: ["IA local", "Agregador de vagas"] },
+  { nome: "JobRadar", pagina: "jobradar", descricao: "Agregador de vagas com IA local: reúne vagas de diferentes fontes em um só lugar.", tags: ["IA local", "Agregador de vagas"] },
 ];
+
+// Repositórios com página própria em /projetos/<slug>/ (conteúdo em content/projetos/)
+const PAGINAS = {
+  "go-lissandro/cade-meu-pix": "cade-meu-pix",
+  "go-lissandro/util_ferramentas": "util-ferramentas",
+  "go-lissandro/nexus_learn": "nexus-learn",
+  "go-lissandro/baseApi": "api-go",
+  "lissandrojs/baseApiNestJS": "api-nestjs",
+};
 
 const CORES = {
   Go: "#00ADD8", Python: "#3572A5", TypeScript: "#3178c6", JavaScript: "#f1e05a",
@@ -52,6 +61,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const nomeBonito = (n) => n.replace(/[-_]/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2");
 const dataBR = (iso) => new Date(iso).toLocaleDateString("pt-BR", { month: "short", year: "numeric" });
 
+// Nome do projeto, com link para a página própria quando ela existe
+const tituloProjeto = (nome, slug) => `<h3>${slug ? `<a href="/projetos/${slug}/">${esc(nome)}</a>` : esc(nome)}</h3>`;
+
 function cardProjeto(r) {
   const lang = r.language || "Outros";
   const desc = r.description || (ownerOf(r) === "go-lissandro" && DESCRICOES[r.name]) || "Projeto pessoal.";
@@ -62,7 +74,7 @@ function cardProjeto(r) {
         <span class="folder">📁</span>
         <div class="project-links">${demo}<a href="${esc(r.html_url)}" target="_blank" rel="noopener">Código ↗</a></div>
       </div>
-      <h3>${esc(nomeBonito(r.name))}</h3>
+      ${tituloProjeto(nomeBonito(r.name), PAGINAS[`${ownerOf(r)}/${r.name}`])}
       <span class="account-tag mono${ownerOf(r) === MAIN_ACCOUNT ? " main" : ""}">@${esc(ownerOf(r))}</span>
       <p>${esc(desc)}</p>
       <div class="project-meta">
@@ -81,7 +93,7 @@ function cardEmDesenvolvimento(p) {
         <span class="folder">🚧</span>
         <span class="wip-tag mono">em desenvolvimento</span>
       </div>
-      <h3>${esc(p.nome)}</h3>
+      ${tituloProjeto(p.nome, p.pagina)}
       <p>${esc(p.descricao)}</p>
       <div class="project-meta">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     </article>`;
@@ -200,7 +212,7 @@ async function sincronizar() {
 }
 
 // Título da aba em cada página interna, no padrão "<Página> — Lissandro Rocha"
-const TITULO_HOME = "Lissandro Rocha — Desenvolvedor Full Stack (Node.js, NestJS, Next.js)";
+const TITULO_HOME = "Lissandro Miranda Rocha — Desenvolvedor Full Stack";
 const TITULOS = { sobre: "Sobre", projetos: "Projetos", contato: "Contato" };
 
 // Roteamento por hash

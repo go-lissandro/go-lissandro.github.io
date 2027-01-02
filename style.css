@@ -250,3 +250,7 @@ a.contact-card:hover { transform: translateY(-4px); border-color: var(--accent);
 .prose pre code { background: none; border: 0; padding: 0; }
 .prose blockquote { border-left: 3px solid var(--accent); padding-left: 16px; color: var(--muted); }
 .prose img { border-radius: 12px; }
+
+/* Páginas de projetos */
+.project h3 a:hover { color: var(--accent-2); }
+.project-body { margin: 32px 0; }

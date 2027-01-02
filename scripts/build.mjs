@@ -1,6 +1,7 @@
 // Build do site estático. A saída é gravada na raiz do repositório, que o GitHub Pages publica.
 // - pré-renderiza no index.html os projetos em destaque e as tecnologias (texto visível sem JavaScript)
 // - gera /artigos/ e /artigos/<slug>/ a partir de content/artigos/*.md
+// - gera /projetos/ e /projetos/<slug>/ a partir de content/projetos/*.md
 // - gera sitemap.xml com todas as páginas públicas
 // Os rascunhos em content/rascunhos/ NÃO são lidos por este script.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -12,6 +13,9 @@ import { marked } from "marked";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://go-lissandro.github.io";
 const AUTOR = "Lissandro Rocha";
+const NOME_COMPLETO = "Lissandro Miranda Rocha";
+const PASTA_PROJETOS = join(RAIZ, "content", "projetos");
+const SAIDA_PROJETOS = join(RAIZ, "projetos"); // pasta 100% gerada
 const PASTA_ARTIGOS = join(RAIZ, "content", "artigos");
 const SAIDA_ARTIGOS = join(RAIZ, "artigos"); // pasta 100% gerada: é apagada e recriada a cada build
 
@@ -84,8 +88,8 @@ function lerArtigos() {
     .sort((a, b) => b.data.localeCompare(a.data));
 }
 
-// Layout comum às páginas de artigos (mesmo cabeçalho, rodapé e estilos da home)
-function layout({ titulo, descricao, caminho, tipo = "website", extrasHead = "", conteudo }) {
+// Layout comum às páginas de artigos e projetos (mesmo cabeçalho, rodapé e estilos da home)
+function layout({ titulo, descricao, caminho, tipo = "website", secao = "artigos", extrasHead = "", conteudo }) {
   const url = SITE + caminho;
   return `<!doctype html>
 <html lang="pt-BR">
@@ -127,8 +131,8 @@ ${extrasHead}  <link rel="preconnect" href="https://fonts.googleapis.com">
     <nav class="nav-links">
       <a href="/#inicio">Início</a>
       <a href="/#sobre">Sobre</a>
-      <a href="/#projetos">Projetos</a>
-      <a href="/artigos/" class="active">Artigos</a>
+      <a href="/projetos/"${secao === "projetos" ? ' class="active"' : ""}>Projetos</a>
+      <a href="/artigos/"${secao === "artigos" ? ' class="active"' : ""}>Artigos</a>
       <a href="/#contato">Contato</a>
     </nav>
   </header>
@@ -153,7 +157,7 @@ ${conteudo}
 }
 
 const jsonLd = (obj) => `  <script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n  </script>\n`;
-const pessoa = { "@type": "Person", name: AUTOR, alternateName: "Lissandro Miranda Rocha", url: `${SITE}/` };
+const pessoa = { "@type": "Person", name: NOME_COMPLETO, alternateName: AUTOR, url: `${SITE}/` };
 
 function paginaLista(artigos) {
   const itens = artigos.length
@@ -227,6 +231,99 @@ function gerarArtigos() {
   return artigos;
 }
 
+// ---------- Projetos ----------
+
+function lerProjetos() {
+  return readdirSync(PASTA_PROJETOS)
+    .filter((f) => f.endsWith(".md"))
+    .map((arquivo) => {
+      const { dados, corpo } = lerFrontMatter(readFileSync(join(PASTA_PROJETOS, arquivo), "utf8"), arquivo);
+      for (const campo of ["titulo", "descricao", "resumo", "stack", "status", "ordem", "atualizado"]) {
+        if (!dados[campo]) throw new Error(`${arquivo}: campo "${campo}" obrigatório no front matter`);
+      }
+      const slug = arquivo.replace(/\.md$/, "");
+      return { ...dados, slug, stack: dados.stack.split(",").map((s) => s.trim()), caminho: `/projetos/${slug}/`, html: marked.parse(corpo) };
+    })
+    .sort((a, b) => Number(a.ordem) - Number(b.ordem));
+}
+
+function paginaListaProjetos(projetos) {
+  return layout({
+    titulo: `Projetos — ${NOME_COMPLETO}`,
+    descricao: `Projetos de ${NOME_COMPLETO}, desenvolvedor full stack: ${projetos.slice(0, 4).map((p) => p.titulo).join(", ")} e outros.`,
+    caminho: "/projetos/",
+    secao: "projetos",
+    conteudo: `    <section class="page">
+      <div class="page-title">
+        <p class="eyebrow mono">// projetos</p>
+        <h1>Meus <span class="grad">projetos</span></h1>
+        <p class="muted">Os principais projetos de ${NOME_COMPLETO}. Os demais repositórios estão na <a href="/#projetos" class="link-more">lista completa →</a></p>
+      </div>
+      <ul class="post-list">
+${projetos.map((p) => `        <li class="card post-item">
+          <span class="mono small muted">${esc(p.status)}</span>
+          <h2><a href="${p.caminho}">${esc(p.titulo)}</a></h2>
+          <p class="muted">${esc(p.resumo)}</p>
+          <p class="small muted">${p.stack.map(esc).join(" · ")}</p>
+        </li>`).join("\n")}
+      </ul>
+    </section>`,
+  });
+}
+
+function paginaProjeto(p) {
+  const botao = (url, texto, classe) => (url ? `<a href="${esc(url)}" class="btn ${classe}" target="_blank" rel="noopener">${texto}</a>` : "");
+  const botoes = [
+    botao(p.demo, "Abrir o projeto", "btn-primary"),
+    botao(p.codigo, p.codigo2 ? "Código da API" : "Ver código", p.demo ? "btn-ghost" : "btn-primary"),
+    botao(p.codigo2, "Código do painel", "btn-ghost"),
+  ].filter(Boolean).join("\n        ");
+  const ld = jsonLd({
+    "@context": "https://schema.org",
+    "@type": p.codigo ? "SoftwareSourceCode" : "CreativeWork",
+    name: p.titulo,
+    description: p.resumo,
+    url: SITE + p.caminho,
+    ...(p.codigo ? { codeRepository: p.codigo } : {}),
+    keywords: p.stack.join(", "),
+    inLanguage: "pt-BR",
+    dateModified: p.atualizado,
+    author: pessoa,
+  });
+  return layout({
+    titulo: `${p.titulo} — ${NOME_COMPLETO}`,
+    descricao: p.descricao,
+    caminho: p.caminho,
+    secao: "projetos",
+    extrasHead: ld,
+    conteudo: `    <article class="page post">
+      <p class="eyebrow mono"><a href="/projetos/">← projetos</a></p>
+      <h1>${esc(p.titulo)}</h1>
+      <p class="muted post-meta">${esc(p.status)} · Por <a href="/" rel="author">${NOME_COMPLETO}</a></p>
+      <div class="skills">${p.stack.map((s) => `<span class="skill">${esc(s)}</span>`).join("")}</div>
+      <div class="prose project-body">
+${p.html}
+      </div>
+${botoes ? `      <div class="cta">
+        ${botoes}
+      </div>
+` : ""}    </article>`,
+  });
+}
+
+function gerarProjetos() {
+  const projetos = lerProjetos();
+  rmSync(SAIDA_PROJETOS, { recursive: true, force: true });
+  mkdirSync(SAIDA_PROJETOS, { recursive: true });
+  writeFileSync(join(SAIDA_PROJETOS, "index.html"), paginaListaProjetos(projetos));
+  for (const p of projetos) {
+    mkdirSync(join(SAIDA_PROJETOS, p.slug), { recursive: true });
+    writeFileSync(join(SAIDA_PROJETOS, p.slug, "index.html"), paginaProjeto(p));
+  }
+  console.log(`projetos/: ${projetos.length} página(s) de projeto`);
+  return projetos;
+}
+
 // ---------- Sitemap ----------
 
 function gerarSitemap(paginas) {
@@ -237,9 +334,12 @@ function gerarSitemap(paginas) {
 }
 
 preRenderizarHome();
+const projetos = gerarProjetos();
 const artigos = gerarArtigos();
 gerarSitemap([
   { caminho: "/", lastmod: hoje() },
+  { caminho: "/projetos/", lastmod: projetos.map((p) => p.atualizado).sort().at(-1) },
+  ...projetos.map((p) => ({ caminho: p.caminho, lastmod: p.atualizado })),
   { caminho: "/artigos/", lastmod: artigos[0]?.atualizado || hoje() },
   ...artigos.map((a) => ({ caminho: a.caminho, lastmod: a.atualizado })),
 ]);

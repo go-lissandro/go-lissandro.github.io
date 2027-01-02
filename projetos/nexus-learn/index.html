@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexusLearn — Lissandro Miranda Rocha</title>
+  <meta name="description" content="Plataforma de estudo gamificada com XP, níveis e ranking, em FastAPI e React. Projeto de Lissandro Miranda Rocha.">
+  <link rel="canonical" href="https://go-lissandro.github.io/projetos/nexus-learn/">
+  <meta name="author" content="Lissandro Rocha">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lissandro Rocha">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://go-lissandro.github.io/projetos/nexus-learn/">
+  <meta property="og:title" content="NexusLearn — Lissandro Miranda Rocha">
+  <meta property="og:description" content="Plataforma de estudo gamificada com XP, níveis e ranking, em FastAPI e React. Projeto de Lissandro Miranda Rocha.">
+  <meta property="og:image" content="https://go-lissandro.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NexusLearn — Lissandro Miranda Rocha">
+  <meta name="twitter:description" content="Plataforma de estudo gamificada com XP, níveis e ranking, em FastAPI e React. Projeto de Lissandro Miranda Rocha.">
+  <meta name="twitter:image" content="https://go-lissandro.github.io/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "NexusLearn",
+  "description": "Plataforma de estudo gamificada, com XP, níveis, ranking e painel administrativo.",
+  "url": "https://go-lissandro.github.io/projetos/nexus-learn/",
+  "codeRepository": "https://github.com/go-lissandro/nexus_learn",
+  "keywords": "Python, FastAPI, SQLAlchemy, PostgreSQL, React, Tailwind CSS, Docker",
+  "inLanguage": "pt-BR",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Lissandro Miranda Rocha",
+    "alternateName": "Lissandro Rocha",
+    "url": "https://go-lissandro.github.io/"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="/" class="brand"><span class="brand-mark">&lt;/&gt;</span> lissandro<span class="accent">.dev</span></a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="/#inicio">Início</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/projetos/" class="active">Projetos</a>
+      <a href="/artigos/">Artigos</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="page post">
+      <p class="eyebrow mono"><a href="/projetos/">← projetos</a></p>
+      <h1>NexusLearn</h1>
+      <p class="muted post-meta">Em desenvolvimento · Por <a href="/" rel="author">Lissandro Miranda Rocha</a></p>
+      <div class="skills"><span class="skill">Python</span><span class="skill">FastAPI</span><span class="skill">SQLAlchemy</span><span class="skill">PostgreSQL</span><span class="skill">React</span><span class="skill">Tailwind CSS</span><span class="skill">Docker</span></div>
+      <div class="prose project-body">
+<h2>A ideia</h2>
+<p>Usar mecânicas de jogo, como pontos de experiência, níveis e ranking, para manter o ritmo de estudo.</p>
+<h2>O que já funciona</h2>
+<ul>
+<li>Cadastro, login e controle de sessões</li>
+<li>XP, nível e ranking dos alunos</li>
+<li>Painel administrativo de usuários e sessões</li>
+</ul>
+<h2>O que está em construção</h2>
+<p>O painel do aluno e as telas de cursos, aulas, medalhas e desafios. Os modelos de dados já existem.</p>
+<h2>Um detalhe técnico</h2>
+<p>Um token JWT normalmente vale até expirar. Aqui o administrador consegue revogar uma sessão na hora, mesmo com o token ainda válido. O backend é testado contra um PostgreSQL real, não contra um banco simulado.</p>
+
+      </div>
+      <div class="cta">
+        <a href="https://github.com/go-lissandro/nexus_learn" class="btn btn-primary" target="_blank" rel="noopener">Ver código</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2027 Lissandro Miranda Rocha · <a href="https://github.com/go-lissandro" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/in/lissandro-miranda-rocha" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script>
+    document.querySelector(".menu-btn").addEventListener("click", () => {
+      const aberto = document.querySelector(".nav-links").classList.toggle("open");
+      document.querySelector(".menu-btn").setAttribute("aria-expanded", String(aberto));
+    });
+  </script>
+</body>
+</html>

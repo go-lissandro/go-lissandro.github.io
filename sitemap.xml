@@ -2,10 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://go-lissandro.github.io/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://go-lissandro.github.io/projetos/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://go-lissandro.github.io/projetos/cade-meu-pix/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://go-lissandro.github.io/projetos/util-ferramentas/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://go-lissandro.github.io/projetos/nexus-learn/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://go-lissandro.github.io/projetos/jobradar/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://go-lissandro.github.io/projetos/api-go/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://go-lissandro.github.io/projetos/api-nestjs/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://go-lissandro.github.io/artigos/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>
