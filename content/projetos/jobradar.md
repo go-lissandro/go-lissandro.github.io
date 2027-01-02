@@ -4,7 +4,7 @@ descricao: Agregador de vagas de emprego com IA local, em desenvolvimento por Li
 resumo: Agregador de vagas com IA local, que reúne oportunidades de diferentes fontes.
 stack: IA local, Agregador de vagas
 status: Em desenvolvimento
-ordem: 4
+ordem: 5
 atualizado: 2027-01-01
 ---
 ## O problema

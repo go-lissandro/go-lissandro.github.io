@@ -40,8 +40,8 @@ for (const s of slugs) test(`página do projeto ${s}`, () => {
   assert.ok(ler("projetos/index.html").includes(`href="/projetos/${s}/"`));
 });
 
-test("home liga aos seis projetos principais", () => {
-  for (const s of ["cade-meu-pix", "util-ferramentas", "nexus-learn", "jobradar", "api-go", "api-nestjs"])
+test("home liga aos projetos principais", () => {
+  for (const s of ["cade-meu-pix", "util-ferramentas", "oficina-do-nome-3d", "nexus-learn", "jobradar", "api-go", "api-nestjs"])
     assert.ok(ler("index.html").includes(`href="/projetos/${s}/"`), s);
 });
 

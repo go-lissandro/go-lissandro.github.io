@@ -5,7 +5,7 @@ resumo: Plataforma de estudo gamificada, com XP, níveis, ranking e painel admin
 stack: Python, FastAPI, SQLAlchemy, PostgreSQL, React, Tailwind CSS, Docker
 codigo: https://github.com/go-lissandro/nexus_learn
 status: Em desenvolvimento
-ordem: 3
+ordem: 4
 atualizado: 2027-01-01
 ---
 ## A ideia

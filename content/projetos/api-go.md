@@ -5,7 +5,7 @@ resumo: API REST em Go com autenticação JWT, controle de acesso e Docker.
 stack: Go, Fiber, GORM, PostgreSQL, JWT, Docker
 codigo: https://github.com/go-lissandro/baseApi
 status: Projeto de estudo
-ordem: 5
+ordem: 5.5
 atualizado: 2027-01-01
 ---
 ## Objetivo

@@ -11,7 +11,7 @@ atualizado: 2027-01-01
 ---
 ## A ideia
 
-Em vez de publicar cada ferramenta como um site separado, o Útil Ferramentas reúne todas em uma plataforma, com um só login, um painel administrativo e um só deploy.
+Em vez de publicar cada ferramenta como um site separado, o Útil Ferramentas reúne todas em uma plataforma, com um painel administrativo e um só deploy. As ferramentas gratuitas funcionam sem cadastro.
 
 ## Ferramentas
 

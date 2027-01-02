@@ -8,7 +8,7 @@ const ownerOf = (r) => r.owner?.login ?? r.owner ?? MAIN_ACCOUNT;
 
 // Descrições para repositórios que estão sem descrição no GitHub
 const DESCRICOES = {
-  "impressora3d": "Análise de mercado, planilha de preços e anúncios para um negócio de impressão 3D.",
+  "impressora3d": "Oficina do Nome 3D: vitrine de peças personalizadas, com prévia do nome em tempo real.",
   "vitrini": "Página de vitrine em HTML.",
   "estudo-sheetcoin": "Estudo em Java.",
   "pratica-java-basico": "Exercícios de fundamentos da linguagem Java.",
@@ -24,7 +24,7 @@ const DESCRICOES = {
 
 // Destaques da página inicial: "conta/repositório"
 const DESTAQUES = [
-  "go-lissandro/cade-meu-pix", "go-lissandro/util_ferramentas", "go-lissandro/nexus_learn", "lissandrojs/baseApiNestJS",
+  "go-lissandro/cade-meu-pix", "go-lissandro/util_ferramentas", "go-lissandro/impressora3d", "go-lissandro/nexus_learn", "lissandrojs/baseApiNestJS",
   "go-lissandro/baseApi", "lissandrojs/api-rest-envio-wpp", "lissandrojs/teste-tecnico-Bloxs-gestao-de-investimentos",
 ];
 
@@ -38,6 +38,7 @@ const PAGINAS = {
   "go-lissandro/cade-meu-pix": "cade-meu-pix",
   "go-lissandro/util_ferramentas": "util-ferramentas",
   "go-lissandro/nexus_learn": "nexus-learn",
+  "go-lissandro/impressora3d": "oficina-do-nome-3d",
   "go-lissandro/baseApi": "api-go",
   "lissandrojs/baseApiNestJS": "api-nestjs",
   "go-lissandro/cade-meu-pix-front": "cade-meu-pix",
