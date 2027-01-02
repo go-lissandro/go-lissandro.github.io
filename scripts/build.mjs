@@ -254,6 +254,12 @@ const FORA_DO_CATALOGO = new Set([
   "lissandrojs/api", "lissandrojs/front_my_finances_bloxs", "lissandrojs/teste-in8-php",
 ]);
 
+// Nomes mais claros para alguns repositórios do catálogo
+const NOMES_NO_CATALOGO = {
+  "go-lissandro/simulando-malware-com-python": "Estudo de cibersegurança em Python",
+  "lissandrojs/cibersecurity-desafio-ransonware": "Estudo de cibersegurança (bootcamp)",
+};
+
 // Demais repositórios públicos, a partir do snapshot em data.js
 function htmlCatalogo() {
   const ctx = contextoDoSite();
@@ -265,7 +271,7 @@ function htmlCatalogo() {
     const itens = lista.filter((r) => r.conta === conta && !r.pagina && !FORA_DO_CATALOGO.has(r.id));
     return `        <h3 class="mono">@${esc(conta)}</h3>
         <ul class="catalogo">
-${itens.map((r) => `          <li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>${r.lang ? ` <span class="small muted">${esc(r.lang)}</span>` : ""}</li>`).join("\n")}
+${itens.map((r) => `          <li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(NOMES_NO_CATALOGO[r.id] || r.nome)}</a>${r.lang ? ` <span class="small muted">${esc(r.lang)}</span>` : ""}</li>`).join("\n")}
         </ul>`;
   }).join("\n");
 }
