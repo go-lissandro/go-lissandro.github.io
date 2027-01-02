@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API de vendas em Go — Lissandro Miranda Rocha</title>
+  <meta name="description" content="Aplicação full stack com API em Go para usuários, produtos e vendedores, e interface em React. Por Lissandro Miranda Rocha.">
+  <link rel="canonical" href="https://go-lissandro.github.io/projetos/api-de-vendas/">
+  <meta name="author" content="Lissandro Rocha">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lissandro Rocha">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://go-lissandro.github.io/projetos/api-de-vendas/">
+  <meta property="og:title" content="API de vendas em Go — Lissandro Miranda Rocha">
+  <meta property="og:description" content="Aplicação full stack com API em Go para usuários, produtos e vendedores, e interface em React. Por Lissandro Miranda Rocha.">
+  <meta property="og:image" content="https://go-lissandro.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="API de vendas em Go — Lissandro Miranda Rocha">
+  <meta name="twitter:description" content="Aplicação full stack com API em Go para usuários, produtos e vendedores, e interface em React. Por Lissandro Miranda Rocha.">
+  <meta name="twitter:image" content="https://go-lissandro.github.io/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "API de vendas em Go",
+  "description": "Aplicação full stack com API em Go para usuários, produtos e vendedores, e interface em React.",
+  "url": "https://go-lissandro.github.io/projetos/api-de-vendas/",
+  "codeRepository": "https://github.com/lissandrojs/testFullStackProblemCompany",
+  "keywords": "Go, Gin, GORM, PostgreSQL, JWT, React, Material UI",
+  "inLanguage": "pt-BR",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Lissandro Miranda Rocha",
+    "alternateName": "Lissandro Rocha",
+    "url": "https://go-lissandro.github.io/"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="/" class="brand"><span class="brand-mark">&lt;/&gt;</span> lissandro<span class="accent">.dev</span></a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="/#inicio">Início</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/projetos/" class="active">Projetos</a>
+      <a href="/artigos/">Artigos</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="page post">
+      <p class="eyebrow mono"><a href="/projetos/">← projetos</a></p>
+      <h1>API de vendas em Go</h1>
+      <p class="muted post-meta">Teste técnico · Por <a href="/" rel="author">Lissandro Miranda Rocha</a></p>
+      <div class="skills"><span class="skill">Go</span><span class="skill">Gin</span><span class="skill">GORM</span><span class="skill">PostgreSQL</span><span class="skill">JWT</span><span class="skill">React</span><span class="skill">Material UI</span></div>
+      <div class="prose project-body">
+<h2>O que ela tem</h2>
+<ul>
+<li>Login com JWT</li>
+<li>Rotas de usuários, produtos e vendedores</li>
+<li>Interface web em React com Material UI</li>
+</ul>
+<h2>Como foi construída</h2>
+<p>O backend usa o framework Gin, com GORM para acessar o PostgreSQL. Foi um dos meus primeiros projetos em Go.</p>
+
+      </div>
+      <div class="cta">
+        <a href="https://github.com/lissandrojs/testFullStackProblemCompany" class="btn btn-primary" target="_blank" rel="noopener">Ver código</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2027 Lissandro Miranda Rocha · <a href="https://github.com/go-lissandro" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/in/lissandro-miranda-rocha" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script>
+    document.querySelector(".menu-btn").addEventListener("click", () => {
+      const aberto = document.querySelector(".nav-links").classList.toggle("open");
+      document.querySelector(".menu-btn").setAttribute("aria-expanded", String(aberto));
+    });
+  </script>
+</body>
+</html>

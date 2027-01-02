@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de clientes — Lissandro Miranda Rocha</title>
+  <meta name="description" content="Cadastro de clientes com endereço e telefones, com API em NestJS e formulário em Next.js. Por Lissandro Miranda Rocha.">
+  <link rel="canonical" href="https://go-lissandro.github.io/projetos/cadastro-de-clientes/">
+  <meta name="author" content="Lissandro Rocha">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lissandro Rocha">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://go-lissandro.github.io/projetos/cadastro-de-clientes/">
+  <meta property="og:title" content="Cadastro de clientes — Lissandro Miranda Rocha">
+  <meta property="og:description" content="Cadastro de clientes com endereço e telefones, com API em NestJS e formulário em Next.js. Por Lissandro Miranda Rocha.">
+  <meta property="og:image" content="https://go-lissandro.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cadastro de clientes — Lissandro Miranda Rocha">
+  <meta name="twitter:description" content="Cadastro de clientes com endereço e telefones, com API em NestJS e formulário em Next.js. Por Lissandro Miranda Rocha.">
+  <meta name="twitter:image" content="https://go-lissandro.github.io/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Cadastro de clientes",
+  "description": "Cadastro de clientes com endereço e telefones, com API em NestJS e formulário em Next.js.",
+  "url": "https://go-lissandro.github.io/projetos/cadastro-de-clientes/",
+  "codeRepository": "https://github.com/lissandrojs/newClientsRegistration",
+  "keywords": "NestJS, Prisma, Swagger, Next.js, Material UI, Zod",
+  "inLanguage": "pt-BR",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Lissandro Miranda Rocha",
+    "alternateName": "Lissandro Rocha",
+    "url": "https://go-lissandro.github.io/"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="/" class="brand"><span class="brand-mark">&lt;/&gt;</span> lissandro<span class="accent">.dev</span></a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="/#inicio">Início</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/projetos/" class="active">Projetos</a>
+      <a href="/artigos/">Artigos</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="page post">
+      <p class="eyebrow mono"><a href="/projetos/">← projetos</a></p>
+      <h1>Cadastro de clientes</h1>
+      <p class="muted post-meta">Projeto de prática · Por <a href="/" rel="author">Lissandro Miranda Rocha</a></p>
+      <div class="skills"><span class="skill">NestJS</span><span class="skill">Prisma</span><span class="skill">Swagger</span><span class="skill">Next.js</span><span class="skill">Material UI</span><span class="skill">Zod</span></div>
+      <div class="prose project-body">
+<h2>O que ele faz</h2>
+<p>Cadastra clientes com dados pessoais, um endereço e vários telefones.</p>
+<h2>Como foi construído</h2>
+<p>A API em NestJS modela cliente, endereço e telefones como tabelas relacionadas no Prisma e é documentada com Swagger. No Next.js, o formulário usa React Hook Form e valida os campos com Zod antes do envio.</p>
+
+      </div>
+      <div class="cta">
+        <a href="https://github.com/lissandrojs/newClientsRegistration" class="btn btn-primary" target="_blank" rel="noopener">Ver código</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2027 Lissandro Miranda Rocha · <a href="https://github.com/go-lissandro" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/in/lissandro-miranda-rocha" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script>
+    document.querySelector(".menu-btn").addEventListener("click", () => {
+      const aberto = document.querySelector(".nav-links").classList.toggle("open");
+      document.querySelector(".menu-btn").setAttribute("aria-expanded", String(aberto));
+    });
+  </script>
+</body>
+</html>

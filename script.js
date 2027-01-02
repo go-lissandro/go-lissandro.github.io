@@ -40,6 +40,21 @@ const PAGINAS = {
   "go-lissandro/nexus_learn": "nexus-learn",
   "go-lissandro/baseApi": "api-go",
   "lissandrojs/baseApiNestJS": "api-nestjs",
+  "go-lissandro/cade-meu-pix-front": "cade-meu-pix",
+  "go-lissandro/estudo-sheetcoin": "analise-tokens-solana",
+  "go-lissandro/testTecnicoProjeto": "onda-finance",
+  "lissandrojs/api-rest-envio-wpp": "api-envio-whatsapp",
+  "lissandrojs/application-nextjs-campaign": "api-de-campanhas",
+  "lissandrojs/json-formatter": "formatador-json",
+  "lissandrojs/microServicoNestJsRocket": "microsservico-notificacoes",
+  "lissandrojs/newClientsRegistration": "cadastro-de-clientes",
+  "lissandrojs/simulator-golang": "simulador-de-entregas",
+  "lissandrojs/test-backend": "gerenciador-de-filas",
+  "lissandrojs/test-frontend": "gerenciador-de-filas",
+  "lissandrojs/testFrontEnd": "nexus-mail",
+  "lissandrojs/testFullStackProblemCompany": "api-de-vendas",
+  "lissandrojs/teste-Tecnico-Listra-Digital": "financiamento-veicular",
+  "lissandrojs/teste-tecnico-Bloxs-gestao-de-investimentos": "api-bancaria",
 };
 
 const CORES = {

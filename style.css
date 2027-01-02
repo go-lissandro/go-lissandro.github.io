@@ -254,3 +254,9 @@ a.contact-card:hover { transform: translateY(-4px); border-color: var(--accent);
 /* Páginas de projetos */
 .project h3 a:hover { color: var(--accent-2); }
 .project-body { margin: 32px 0; }
+.project-body a { color: var(--accent-2); }
+#catalogo { scroll-margin-top: 90px; }
+#catalogo h3 { margin: 26px 0 12px; font-size: 1rem; }
+.catalogo { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px 20px; }
+.catalogo li { overflow-wrap: anywhere; }
+.catalogo a:hover { color: var(--accent-2); }

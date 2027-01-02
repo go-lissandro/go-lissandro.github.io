@@ -247,6 +247,29 @@ function lerProjetos() {
     .sort((a, b) => Number(a.ordem) - Number(b.ordem));
 }
 
+// Ficam fora do catálogo: repositórios vazios e um teste de processo seletivo antigo
+const FORA_DO_CATALOGO = new Set([
+  "go-lissandro/bank_fast_api", "go-lissandro/testFrontEnd", "go-lissandro/praticas_fast_api", "go-lissandro/plataformEnglish",
+  "lissandrojs/dio-trilha-java-basico", "lissandrojs/cadeMeuPixBack", "lissandrojs/aplicacao_utilizanfo_ruby_on_rails",
+  "lissandrojs/api", "lissandrojs/front_my_finances_bloxs", "lissandrojs/teste-in8-php",
+]);
+
+// Demais repositórios públicos, a partir do snapshot em data.js
+function htmlCatalogo() {
+  const ctx = contextoDoSite();
+  const { contas, lista } = vm.runInContext(`({
+    contas: ACCOUNTS.slice().reverse().map((a) => a.login),
+    lista: repos.map((r) => ({ id: ownerOf(r) + "/" + r.name, conta: ownerOf(r), nome: nomeBonito(r.name.replace(/-{2,}/g, "-")), url: r.html_url, lang: r.language, pagina: PAGINAS[ownerOf(r) + "/" + r.name] })),
+  })`, ctx);
+  return contas.map((conta) => {
+    const itens = lista.filter((r) => r.conta === conta && !r.pagina && !FORA_DO_CATALOGO.has(r.id));
+    return `        <h3 class="mono">@${esc(conta)}</h3>
+        <ul class="catalogo">
+${itens.map((r) => `          <li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>${r.lang ? ` <span class="small muted">${esc(r.lang)}</span>` : ""}</li>`).join("\n")}
+        </ul>`;
+  }).join("\n");
+}
+
 function paginaListaProjetos(projetos) {
   return layout({
     titulo: `Projetos — ${NOME_COMPLETO}`,
@@ -257,7 +280,7 @@ function paginaListaProjetos(projetos) {
       <div class="page-title">
         <p class="eyebrow mono">// projetos</p>
         <h1>Meus <span class="grad">projetos</span></h1>
-        <p class="muted">Os principais projetos de ${NOME_COMPLETO}. Os demais repositórios estão na <a href="/#projetos" class="link-more">lista completa →</a></p>
+        <p class="muted">Projetos de ${NOME_COMPLETO}, dos sistemas completos aos testes técnicos e estudos. Os demais repositórios estão no <a href="#catalogo" class="link-more">catálogo ↓</a></p>
       </div>
       <ul class="post-list">
 ${projetos.map((p) => `        <li class="card post-item">
@@ -267,6 +290,11 @@ ${projetos.map((p) => `        <li class="card post-item">
           <p class="small muted">${p.stack.map(esc).join(" · ")}</p>
         </li>`).join("\n")}
       </ul>
+      <section id="catalogo">
+        <h2 class="sub">Outros repositórios públicos</h2>
+        <p class="muted">Exercícios, estudos e projetos de curso, desde 2021.</p>
+${htmlCatalogo()}
+      </section>
     </section>`,
   });
 }

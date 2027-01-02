@@ -38,7 +38,24 @@ for (const s of slugs) test(`página do projeto ${s}`, () => {
   assert.equal(ld(h).author.name, NOME);
   assert.ok(ler("sitemap.xml").includes(`<loc>${SITE}/projetos/${s}/</loc>`));
   assert.ok(ler("projetos/index.html").includes(`href="/projetos/${s}/"`));
-  assert.ok(ler("index.html").includes(`href="/projetos/${s}/"`), "sem link na home");
+});
+
+test("home liga aos seis projetos principais", () => {
+  for (const s of ["cade-meu-pix", "util-ferramentas", "nexus-learn", "jobradar", "api-go", "api-nestjs"])
+    assert.ok(ler("index.html").includes(`href="/projetos/${s}/"`), s);
+});
+
+test("todo projeto com código tem link no card (PAGINAS em script.js)", () => {
+  for (const s of slugs) for (const [, id] of ler(`content/projetos/${s}.md`).matchAll(/^codigo2?: https:\/\/github\.com\/(.+)$/gm))
+    assert.ok(ler("script.js").includes(`"${id}": "${s}"`), id);
+});
+
+test("catálogo lista os demais repositórios, sem vazios nem repetidos", () => {
+  const cat = ler("projetos/index.html").split('id="catalogo"')[1];
+  const links = [...cat.matchAll(/href="(https:\/\/github\.com\/[^"\/]+\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.length > 30);
+  assert.equal(new Set(links).size, links.length);
+  assert.ok(!links.some((l) => l.endsWith("/bank_fast_api") || l.endsWith("/cade-meu-pix")));
 });
 
 test("títulos e descrições são únicos", () => {
